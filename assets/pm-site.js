@@ -302,6 +302,7 @@
   const reel=$('.pm-reel')
   if(reel){
     const slides=all('.pm-phase'),steps=all('[data-step]'),track=$('.pm-strip'),panel=$('.pm-texture')
+    const copyPanels=all("[data-phase-copy]")
     const count=slides.length
     const toggle=$('.pm-texture-play'),output=$('.pm-slidenav output')
     let pos=0,start,ready=false,busy=0,lastInput=0,timer,wrap
@@ -326,7 +327,10 @@
     }
     function go(i,immediate=false){
       const next=(i+count)%count
-      if(window.gsap){
+      if(copyPanels.length){
+        pos=next
+        copyPanels.forEach((el,j)=>el.hidden=j!==pos)
+      }else if(window.gsap){
         gsap.killTweensOf(track)
         if(wrap)settle()
         // 끝에서 처음으로 넘어갈 때 중간 사진을 거꾸로 통과하지 않도록 한 칸만 이동합니다.
@@ -345,7 +349,7 @@
       }
       steps.forEach((s,j)=>{
         s.setAttribute('aria-pressed',String(j===pos))
-        slides[j].setAttribute('aria-hidden',String(j!==pos))
+        if(!copyPanels.length)slides[j].setAttribute('aria-hidden',String(j!==pos))
       })
       output.textContent=String(pos+1).padStart(2,'0')+' / '+String(count).padStart(2,'0')
       schedule()
@@ -384,7 +388,12 @@
     }
     all('[data-move]').forEach(b=>b.onclick=()=>go(pos+Number(b.dataset.move)))
     steps.forEach((b,i)=>b.onclick=()=>go(i))
-    panel.addEventListener('keydown',e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();go(pos+(e.key==='ArrowRight'?1:-1))}})
+    panel.addEventListener('keydown',e=>{
+      if(!['ArrowRight','ArrowLeft'].includes(e.key))return
+      e.preventDefault()
+      go(pos+(e.key==='ArrowRight'?1:-1))
+      if(copyPanels.length&&steps.includes(e.target))steps[pos].focus({preventScroll:true})
+    })
     reel.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null;schedule()},{passive:true})
     reel.addEventListener('touchend',e=>{
       if(!start)return
@@ -480,12 +489,59 @@
       e.preventDefault()
       const from=box.open?answer.getBoundingClientRect().height:0
       const a=box.open?getComputedStyle(answer).opacity:0
-      animation?.cancel();target=!box.open||!target;box.open=true
+      target=animation?!target:!box.open;animation?.cancel();box.open=true
       const end=target?answer.scrollHeight:0
       animation=answer.animate([{height:from+'px',opacity:a},{height:end+'px',opacity:target?1:0}],{duration:360,easing:'cubic-bezier(.22,1,.36,1)'})
       animation.onfinish=()=>{box.open=target;animation=null}
     })
   })
+  // 원료명을 검색해도 복사하는 전성분은 원래 순서를 유지한다.
+  const query=$('#pm-query')
+  if(query){
+    const list=$('#pm-inci'),hits=$('#pm-hits'),box=$('#ingredients')
+    const raw=list.textContent
+    const names=raw.split(/(,\s+)/)
+    const initial=new URLSearchParams(location.search).get('ingredient')
+    const aliases={'히알루론산':'하이알루','히알루':'하이알루','뮤신':'참마','식물성뮤신':'참마','저분자콜라겐':'콜라겐'}
+    function findIngredients(){
+      const value=query.value.replace(/\s/g,'').toLowerCase()
+      const term=Object.hasOwn(aliases,value)?aliases[value]:value
+      let matches=0
+      const contents=document.createDocumentFragment()
+      names.forEach((name,i)=>{
+        if(i%2===0&&term&&name.toLowerCase().replace(/\s/g,'').includes(term)){
+          const match=document.createElement('mark')
+          match.textContent=name
+          contents.append(match)
+          matches++
+        }else contents.append(name)
+      })
+      list.replaceChildren(contents)
+      hits.textContent=!term?'전체 '+Math.ceil(names.length/2)+'개':matches?'일치하는 성분 '+matches+'개':'일치하는 성분이 없습니다.'
+    }
+    if(initial)query.value=initial.slice(0,64)
+    query.addEventListener('input',findIngredients)
+    findIngredients()
+    const jump=$('.pm-dossier a[href="#ingredients"]')
+    if(jump)jump.addEventListener('click',()=>{
+      box.open=true
+      query.focus({preventScroll:true})
+    })
+  }
+  const topic=$('#pm-contact select')
+  if(topic){
+    const message=$('#pm-contact textarea')
+    const initial=message.placeholder
+    const hints={
+      '제품 성분':'예) 식물성 뮤신은 전성분에 어떤 이름으로 표시되나요?',
+      '사용 방법':'예) 아침에 앰플을 바른 뒤 화장이 밀리면 양을 어떻게 바꿀까요?',
+      '개봉과 보관':'예) 개봉한 뒤 냉장고에 보관해야 하나요?'
+    }
+    const hint=()=>{message.placeholder=hints[topic.value]||initial}
+    topic.addEventListener('change',hint)
+    hint()
+  }
+
   const copy=$('#pm-copy')
   if(copy)copy.onclick=async()=>{
     const str=$('#pm-inci').textContent
