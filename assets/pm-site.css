@@ -852,17 +852,41 @@ html:has(body.skin-pomeria.pg-home:not(.editmode)){scroll-padding-top:0!importan
 .pm-opening p{margin-top:21px;max-width:29em;font-size:clamp(16px,1.24vw,19px)}
 .pm-edition h2{font-size:clamp(23px,1.92vw,32px);text-wrap:balance}
 .pm-edition :is(.pm-plant,#ingredients,#pm-skin-guide),.skin-pomeria #pm-reading{scroll-margin-top:calc(var(--pm-nav) + var(--pm-bar,0px) + 26px)}
-/* 01. 상담 노트 */
-.pm-consult{display:grid;grid-template-columns:1fr 44%;column-gap:8%;grid-template-rows:auto 1fr}
-.pm-consult>.pm-picture{grid-area:1/2/3;min-height:clamp(500px,44vw,680px)}
-.pm-consult>.pm-picture img,.pm-letter img,.pm-dossier>.pm-picture img{position:absolute;inset:0}
-.pm-checks{margin-top:var(--space)}
-.pm-checks h2{font-size:clamp(21px,1.65vw,26px);padding-bottom:16px;border-bottom:1px solid var(--ink)}
-.pm-checks article{padding:clamp(20px,1.9vw,30px) 0;border-bottom:1px solid var(--rule)}
-.pm-checks h3{display:flex;align-items:baseline;gap:14px;font-size:clamp(17px,1.32vw,22px);line-height:1.55;font-weight:600;text-wrap:pretty}
-.pm-checks h3 span{flex:none;color:var(--p);font:italic 400 24px/1 var(--serif);min-width:24px}
-.pm-checks p{margin:9px 0 0 38px}
-.pm-checks .pm-howto{color:var(--p);font-weight:550;line-height:1.6}
+/* 01. 피부 고민 소개와 고민별 사용법 */
+.skin-pomeria.pg-concerns .pm-panel.pm-concerns.pm-edition{padding-bottom:0}
+.pm-consult{display:grid;grid-template-columns:53% 47%;background:#f7efef}
+.pm-consult .pm-opening{align-self:center;padding:clamp(24px,4vw,62px)}
+.skin-pomeria.pg-concerns .pm-panel .pm-consult .pm-opening h1{font-size:clamp(22px,2.86vw,44px)}
+.pm-consult .pm-opening p{max-width:none;text-wrap:balance}
+.pm-consult>.pm-picture{min-height:clamp(260px,27.5vw,426px)}
+.pm-consult>.pm-picture img{object-position:64% 40%}
+.pm-consult>.pm-picture img,.pm-checks .pm-picture img,.pm-letter img,.pm-dossier>.pm-picture img{position:absolute;inset:0}
+.pm-consult+.pm-checks{margin-top:var(--space)}
+.pm-checks h2{padding-bottom:clamp(16px,1.6vw,24px);border-bottom:1px solid var(--ink)}
+.pm-checks article{padding:clamp(24px,2.8vw,44px) 0;border-bottom:1px solid var(--rule)}
+.pm-checks .pm-illustrated{display:grid;grid-template-columns:36% minmax(0,1fr);column-gap:5.5%;align-items:center}
+.pm-checks .pm-picture{aspect-ratio:1.42;width:100%}
+.pm-checks [data-photo="pm-concern-tone"] img{object-position:50% 39%}
+.pm-checks [data-photo="pm-concern-moisture"] img{object-position:80% 50%}
+.pm-checks h3{font-size:clamp(20px,1.7vw,28px);line-height:1.45;font-weight:600;text-wrap:balance}
+.pm-checks h3 span{display:block;color:var(--p);font:italic 400 clamp(28px,2.5vw,40px)/1 var(--serif);margin-bottom:12px}
+.pm-checks p{margin-top:10px;max-width:40em}
+.pm-checks .pm-howto{margin-top:18px;color:var(--p);font-weight:550;line-height:1.6;font-size:clamp(16px,1.3vw,20px)}
+@media(max-width:1024px){
+ .pm-consult .pm-opening{padding:3.2vw}
+ .pm-checks .pm-illustrated{column-gap:4%}
+ .pm-checks .pm-picture{aspect-ratio:1.1}
+ .pm-checks .pm-howto{margin-top:12px}
+}
+@media(max-width:720px){
+ .pm-consult,.pm-checks .pm-illustrated{grid-template-columns:1fr}
+ .pm-consult .pm-opening{padding:clamp(24px,7vw,40px) 5vw}
+ .skin-pomeria.pg-concerns .pm-panel .pm-consult .pm-opening h1{font-size:clamp(19px,6.1vw,34px)}
+ .pm-consult>.pm-picture{min-height:0;aspect-ratio:1.55}
+ .pm-checks .pm-illustrated{gap:20px;padding-bottom:32px}
+ .pm-checks .pm-picture{aspect-ratio:1.42}
+ .pm-checks h3 span{margin-bottom:9px}
+}
 /* 02. 네 가지 식물 원료 */
 .pm-orchard{display:grid;grid-template-columns:44% 56%;background:#59233d;color:#fffaf5}
 .pm-orchard .pm-opening{padding:clamp(34px,4.1vw,67px);align-self:center}
@@ -983,7 +1007,6 @@ html:has(body.skin-pomeria.pg-home:not(.editmode)){scroll-padding-top:0!importan
 }
 
 @media(max-width:1050px){
- .pm-consult{grid-template-columns:1fr 41%;column-gap:5%}
  .pm-orchard{grid-template-columns:47% 53%}
  .pm-orchard .pm-opening{padding:30px}
  .pm-index a{padding:20px 7%;gap:9px}
@@ -998,9 +1021,6 @@ html:has(body.skin-pomeria.pg-home:not(.editmode)){scroll-padding-top:0!importan
  #pm-contact .form2{grid-template-columns:36% 1fr}
 }
 @media(max-width:900px){
- .pm-consult{grid-template-columns:1fr 40%;align-items:center;row-gap:32px}
- .pm-consult>.pm-picture{grid-area:1/2;min-height:0;aspect-ratio:1.12;align-self:stretch;width:100%}
- .pm-checks{grid-column:1/-1;margin-top:0}
  .pm-sequence{grid-template-columns:1fr;gap:30px}
  .pm-sequence article{display:grid;grid-template-columns:36% minmax(0,1fr);gap:16px 5%;align-items:start}
  .pm-sequence .pm-picture{grid-row:1/3;aspect-ratio:.9}
@@ -1031,12 +1051,6 @@ html:has(body.skin-pomeria.pg-home:not(.editmode)){scroll-padding-top:0!importan
  .pm-opening p{margin-top:13px;line-height:1.72}
  .pm-edition h2{font-size:22px}
  .pm-insert h2{font-size:20px}
- .pm-consult{grid-template-columns:1fr;row-gap:23px}
- .pm-consult>.pm-picture{grid-area:auto;aspect-ratio:1.6}
- .pm-consult>.pm-picture img{object-position:50% 40%}
- .pm-checks h3{gap:9px}
- .pm-checks h3 span{font-size:20px;min-width:20px}
- .pm-checks p{margin:9px 0 0}
  .pm-sequence{gap:38px}
  .pm-sequence article{display:flex;align-items:stretch;gap:16px}
  .pm-sequence .pm-picture{aspect-ratio:1.32}
@@ -1102,8 +1116,6 @@ html:has(body.skin-pomeria.pg-home:not(.editmode)){scroll-padding-top:0!importan
 /* 메인에서 가져온 첫 문단과 상세 사용법 */
 .pm-edition .pm-detail-copy p+p{margin-top:.65em}
 .pm-edition .pm-original-line{font-weight:550;color:var(--ink)}
-.pm-consult>.pm-picture{align-self:start;position:sticky;top:calc(var(--pm-nav) + var(--pm-bar,0px) + 24px);aspect-ratio:.75}
-.skin-pomeria.pg-concerns .pm-consult .pm-opening h1{font-size:clamp(27px,2.65vw,43px)}
 .pm-edition .pm-statement{margin:var(--space) auto 0;text-align:center;text-wrap:balance;font:500 clamp(19px,1.65vw,25px)/1.75 var(--display);color:var(--ink)}
 .pm-report .pm-notes p+p{margin-top:15px;font-size:13px;line-height:1.75}
 .pm-report .pm-chart[data-shape=bars] .pm-scale{display:flex;justify-content:space-between;margin-top:4px}
@@ -1143,11 +1155,9 @@ html:has(body.skin-pomeria.pg-home:not(.editmode)){scroll-padding-top:0!importan
 .pg-texture .pm-guide-crop{aspect-ratio:1.18}
 .pg-texture .pm-spread figure+figure .pm-guide-crop{aspect-ratio:1.77}
 @media(max-width:900px){
- .pm-consult>.pm-picture{position:relative;top:auto;align-self:stretch}
  .pm-formulas article .pm-detail-copy{grid-column:1/-1}
 }
 @media(max-width:720px){
- .skin-pomeria.pg-concerns .pm-consult .pm-opening h1{font-size:clamp(21px,6.5vw,32px)}
  .pm-edition .pm-observation h2{font-size:clamp(16px,4.6vw,21px);text-wrap:pretty}
  .pm-edition .pm-weight{gap:4px}
  .pm-edition .pm-weight span{font-size:16px;flex:1}
