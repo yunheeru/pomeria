@@ -302,7 +302,6 @@
   const reel=$('.pm-reel')
   if(reel){
     const slides=all('.pm-phase'),steps=all('[data-step]'),track=$('.pm-strip'),panel=$('.pm-texture')
-    const copyPanels=all("[data-phase-copy]")
     const count=slides.length
     const toggle=$('.pm-texture-play'),output=$('.pm-slidenav output')
     let pos=0,start,ready=false,busy=0,lastInput=0,timer,wrap
@@ -327,10 +326,7 @@
     }
     function go(i,immediate=false){
       const next=(i+count)%count
-      if(copyPanels.length){
-        pos=next
-        copyPanels.forEach((el,j)=>el.hidden=j!==pos)
-      }else if(window.gsap){
+      if(window.gsap){
         gsap.killTweensOf(track)
         if(wrap)settle()
         // 끝에서 처음으로 넘어갈 때 중간 사진을 거꾸로 통과하지 않도록 한 칸만 이동합니다.
@@ -349,7 +345,7 @@
       }
       steps.forEach((s,j)=>{
         s.setAttribute('aria-pressed',String(j===pos))
-        if(!copyPanels.length)slides[j].setAttribute('aria-hidden',String(j!==pos))
+        slides[j].setAttribute('aria-hidden',String(j!==pos))
       })
       output.textContent=String(pos+1).padStart(2,'0')+' / '+String(count).padStart(2,'0')
       schedule()
@@ -392,7 +388,6 @@
       if(!['ArrowRight','ArrowLeft'].includes(e.key))return
       e.preventDefault()
       go(pos+(e.key==='ArrowRight'?1:-1))
-      if(copyPanels.length&&steps.includes(e.target))steps[pos].focus({preventScroll:true})
     })
     reel.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null;schedule()},{passive:true})
     reel.addEventListener('touchend',e=>{
@@ -498,7 +493,7 @@
   // 원료명을 검색해도 복사하는 전성분은 원래 순서를 유지한다.
   const query=$('#pm-query')
   if(query){
-    const list=$('#pm-inci'),hits=$('#pm-hits'),box=$('#ingredients')
+    const list=$('#pm-inci'),hits=$('#pm-hits')
     const raw=list.textContent
     const names=raw.split(/(,\s+)/)
     const initial=new URLSearchParams(location.search).get('ingredient')
@@ -524,7 +519,6 @@
     findIngredients()
     const jump=$('.pm-dossier a[href="#ingredients"]')
     if(jump)jump.addEventListener('click',()=>{
-      box.open=true
       query.focus({preventScroll:true})
     })
   }

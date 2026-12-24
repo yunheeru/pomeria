@@ -17,8 +17,8 @@
 <meta name="theme-color" content="#943458">
 <link rel="stylesheet" href="../assets/site.css?v=1797898894">
 <link rel="icon" href="../assets/pm-mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/pm-site.css?v=9">
-<script defer="" src="../assets/pm-site.js?v=6"></script>
+<link rel="stylesheet" href="../assets/pm-site.css?v=10">
+<script defer="" src="../assets/pm-site.js?v=7"></script>
 <style>:root{--p:#943458;--pd:#55243e;--acc:#903352;--bg:#fffcfa;--sf:#fffafa;--tint:#f9e9eb;--ink:#402131;--mu:#59424e;--ln:#e3cfd8;--dark:#452238;--fh:'Noto Serif KR', 'Nanum Myeongjo', 'Batang', serif;--fb:'Noto Sans KR', -apple-system, 'Malgun Gothic', sans-serif;--r:0px;--br:28px;--pt:#943458;--pts:#943458;--acct:#903352;--onp:#FFFFFF;--onp2:rgba(255,255,255,.85);--onpa:85%;--onacc:#FFFFFF;--onacc2:rgba(255,255,255,.85);--accd:#FFFFFF;--accp:#FFFFFF;--onpd:#FFFFFF;--pdk:#FFFFFF;--onpdk:#452238;--accts:#903352}</style><script defer="" src="../assets/portfolio.js"></script></head><body class="scr-js skin-pomeria pg-info fhk-notoserifkr"><svg class="svgdefs" width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true" focusable="false"><filter id="hpOl" x="-2%" y="-10%" width="104%" height="120%" color-interpolation-filters="sRGB"><feMorphology in="SourceGraphic" operator="dilate" radius="1.6" result="d"></feMorphology><feComposite in="d" in2="SourceGraphic" operator="out"></feComposite></filter></svg><div class="prog" id="prog"></div><a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="hd nav-minimal nh-under" id="hd"><div class="wrap in"><a class="logo" href="../"><span>POMERIA</span></a><nav class="nav"><a href="../concerns/" data-key="concerns">피부 고민</a><a href="../botanicals/" data-key="botanicals">원재료</a><a href="../results/" data-key="results">테스트 결과</a><a href="../formula/" data-key="formula">핵심 성분</a><a href="../texture/" data-key="texture">제형</a><a href="../ritual/" data-key="ritual">사용 루틴</a><a href="../info/" class="on" data-key="info">제품 정보</a></nav>
   <div class="right"><a class="btn pri sm" href="../contact/">제품 문의</a><button class="burger" id="burger" aria-label="메뉴"><i></i><i></i><i></i></button></div>
@@ -43,9 +43,9 @@
     </div>
     <div class="pm-sample-note"><p>디테일연구소 가상 포트폴리오 샘플</p><p>수치와 성분, 규격은 가상 제품을 위한 예시입니다.</p></div>
     <div class="pm-insert">
-      <details id="ingredients" open="">
-        <summary>전성분 (예시)</summary>
-        <div class="pm-answer">
+      <article id="ingredients">
+        <h2>전성분 (예시)</h2>
+        <div class="pm-notice">
           <div class="pm-finder">
             <label for="pm-query"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0m-2 5 6 6"></path></svg><input id="pm-query" type="search" placeholder="예) 석류, 콜라겐, 히알루론산" aria-label="전성분에서 검색" autocomplete="off"></label>
             <span role="status" id="pm-hits"></span>
@@ -53,13 +53,13 @@
           <p id="pm-inci">석류추출물, 정제수, 부틸렌글라이콜, 글리세린, 하이드롤라이즈드콜라겐, 1,2-헥산다이올, 나이아신아마이드, 판테놀, 자몽추출물, 레몬추출물, 참마뿌리추출물, 하이드롤라이즈드하이알루로닉애씨드, 소듐하이알루로네이트, 아세틸헥사펩타이드-8, 알란토인, 카보머, 트로메타민, 에틸헥실글리세린, 다이소듐이디티에이</p>
           <button type="button" id="pm-copy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8H20V21H8ZM4 16H2.8V3H15V5"></path></svg> 전성분 복사</button><span id="pm-status" role="status"></span>
         </div>
-      </details>
-      <details>
-        <summary>사용 시 주의사항</summary>
-        <div class="pm-answer">
+      </article>
+      <article>
+        <h2>사용 시 주의사항</h2>
+        <div class="pm-notice">
         <ul><li>화장품 사용 시 또는 사용 후 직사광선에 의해 붉은 반점, 부어오름, 가려움증 등의 이상 증상이 있는 경우 전문의와 상담하십시오.</li><li>상처가 있는 부위 등에는 사용을 자제하십시오.</li><li>직사광선을 피하고 뚜껑을 닫아 보관하십시오.</li></ul>
         </div>
-      </details>
+      </article>
     </div>
   </div>
 </section>
@@ -112,7 +112,7 @@
       </details>
       <details>
         <summary>전성분을 따로 보관할 수 있나요?</summary>
-        <div class="pm-answer"><p>위의 전성분을 펼쳐 ‘전성분 복사’를 누른 뒤 메모장에 붙여 넣으세요. 특정 원료를 검색한 상태에서도 원래 표기 순서대로 전체 목록을 복사할 수 있습니다.</p></div>
+        <div class="pm-answer"><p>위에서 ‘전성분 복사’를 누른 뒤 메모장에 붙여 넣으세요. 특정 원료를 검색한 상태에서도 원래 표기 순서대로 전체 목록을 복사할 수 있습니다.</p></div>
       </details>
     </div>
     <a class="pm-line-link" href="../contact/">제품 문의하기 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"></path></svg></a>
