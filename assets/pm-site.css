@@ -1151,7 +1151,7 @@ html:has(body.skin-pomeria.pg-home:not(.editmode)){scroll-padding-top:0!importan
 .pm-original picture,.pm-original img{display:block;width:100%;height:auto}
 .pm-spread figcaption{font-size:clamp(13px,1vw,15px);line-height:1.55;color:var(--muted);margin-top:10px;word-break:keep-all;text-wrap:pretty}
 .pm-print{position:absolute;left:var(--x);top:var(--y);width:var(--w);aspect-ratio:1300/660;translate:-50% -50%;rotate:var(--angle,0deg);background:url(pm-guide-print.webp) no-repeat center/contain;pointer-events:none}
-.pm-original[data-photo=pm-guide-rest]{--x:63.45%;--y:72.8%;--w:6.3%}
+.pm-original[data-photo=pm-guide-cheek]{--focus:-44%}
 .pm-original[data-photo=pm-guide-day]{--x:45.92%;--y:66.7%;--w:13.5%;--focus:-60%}
 .pm-original[data-photo=pm-guide-night]{--x:40.15%;--y:51.3%;--w:20.2%;--focus:-43%}
 .pm-original[data-photo=pm-guide-bottle]{--x:35.25%;--y:70.4%;--w:19%;--focus:-56%}
@@ -1182,6 +1182,7 @@ html:has(body.skin-pomeria.pg-home:not(.editmode)){scroll-padding-top:0!importan
  .pm-original picture,.pm-original img{height:100%;width:auto;max-width:none}
  .pm-original:is([data-photo=pm-guide-night],[data-photo=pm-guide-bottle],[data-photo=pm-guide-trio],[data-photo=pm-guide-citrus],[data-photo=pm-guide-slice],[data-photo=pm-guide-grapefruit],[data-photo=pm-guide-pour],[data-photo=pm-guide-beads]){height:auto;width:100%}
  .pm-original:is([data-photo=pm-guide-night],[data-photo=pm-guide-bottle],[data-photo=pm-guide-trio],[data-photo=pm-guide-citrus],[data-photo=pm-guide-slice],[data-photo=pm-guide-grapefruit],[data-photo=pm-guide-pour],[data-photo=pm-guide-beads]) img{width:100%;height:auto}
+ .pm-original[data-photo=pm-guide-cheek]{left:34%;--focus:-50%}
  .pm-original[data-photo=pm-guide-day]{--focus:-50%}
  .pm-original[data-photo=pm-guide-beads]{width:105%}
  .pm-spread figcaption{margin-top:7px;font-size:12px}
