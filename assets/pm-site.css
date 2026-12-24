@@ -1214,3 +1214,24 @@ html:has(body.skin-pomeria.pg-home:not(.editmode)){scroll-padding-top:0!importan
  .pm-support-links{padding:24px 18px 0}
  .skin-pomeria #pm-contact .pm-support-links h2{margin-bottom:14px}
 }
+
+/* Botanicals · group ingredient photographs by fruit */
+.skin-pomeria.pg-botanicals #main .pm-panel.pm-fruits{display:block;min-height:0;background:#fcf1f0;padding:clamp(36px,5vw,78px) 0 0;scroll-margin-top:calc(var(--pm-nav,72px) + var(--pm-bar,0px))}
+.pm-spread.pm-fruit-gallery{grid-template-columns:minmax(0,2fr) minmax(0,1.22fr) minmax(0,1fr);gap:clamp(12px,1.6vw,26px);margin-bottom:0}
+.pm-fruit-photos{display:grid;gap:clamp(6px,.7vw,12px);height:clamp(285px,32vw,485px);grid-auto-rows:minmax(0,1fr)}
+.pm-fruit-photos[data-count="3"]{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1.6fr) minmax(0,1fr)}
+.pm-fruit-photos[data-count="3"] .pm-guide-crop:first-child{grid-column:1/-1}
+.pm-fruit-gallery .pm-guide-crop{min-width:0;min-height:0;aspect-ratio:auto}
+.pm-fruit-gallery .pm-guide-crop :is(picture,img){position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.pm-fruit-gallery [data-photo="pm-guide-grapefruit"] img{object-position:50% 69%}
+.pm-fruit-gallery [data-photo="pm-guide-slice"] img{object-position:50% 60%}
+.pm-fruit-gallery figcaption{margin-top:18px;font-size:clamp(14px,1.1vw,16px);line-height:1.75}
+.pm-fruit-gallery figcaption strong{display:block;margin-bottom:5px;color:var(--wine,#76223e);font-size:clamp(18px,1.35vw,22px);line-height:1.45}
+@media(max-width:720px){
+ .pm-spread.pm-fruit-gallery{grid-template-columns:1fr;gap:30px}
+ .pm-fruit-photos{height:clamp(165px,50vw,300px)}
+ .pm-fruit-photos[data-count="3"]{height:clamp(200px,60vw,360px);grid-template-columns:1.22fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr))}
+ .pm-fruit-photos[data-count="3"] .pm-guide-crop:first-child{grid-area:1/1/3/2}
+ .pm-fruit-photos[data-count="2"]{grid-template-columns:1fr 1fr}
+ .pm-fruit-gallery figcaption{margin-top:12px}
+}
